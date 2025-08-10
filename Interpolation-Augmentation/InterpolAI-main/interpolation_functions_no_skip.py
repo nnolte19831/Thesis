@@ -6,8 +6,20 @@ from PIL import Image
 from natsort import natsorted
 from tqdm import tqdm
 import time
+import SimpleITK as sitk
 
 Image.MAX_IMAGE_PIXELS = None
+
+def checkerboard(image1, image2, checker_size=[10, 10, 1]):
+    """Erstellt eine Liste von 3D-Checkerboards für alle Zeitschritte"""
+    image1 = sitk.GetImageFromArray(image1)
+    image2 = sitk.GetImageFromArray(image2)
+
+    cb = sitk.CheckerBoard(image1, image2, checker_size)
+
+    array_out = sitk.GetArrayFromImage(cb)
+
+    return array_out
 
 def load_image(img_path: str):
     _UINT8_MAX_F = float(np.iinfo(np.uint8).max)
